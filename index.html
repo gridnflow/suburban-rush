@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suburban Rush — 교외 배달 대작전</title>
+<title>Suburban Rush — Food Delivery Dash</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #87ceeb;
@@ -78,29 +78,29 @@
 <div class="hud" id="hud-top" style="display:none">
   <div class="hud-card"><div class="label">SCORE</div><div class="value" id="score">0</div></div>
   <div class="hud-card" id="timer"><div class="label">TIME</div><div class="value" id="time">60</div></div>
-  <div class="hud-card"><div class="label">배달</div><div class="value" id="delivered">0</div></div>
+  <div class="hud-card"><div class="label">DELIVERED</div><div class="value" id="delivered">0</div></div>
 </div>
 <div class="hud" id="mission" style="display:none"></div>
 <div class="hud" id="toast"></div>
 
 <div class="overlay" id="start-overlay">
   <h1>🍔 SUBURBAN RUSH</h1>
-  <div class="sub">교외 배달 대작전!<br>식당에서 음식을 픽업해서 노란 불빛이 나는 집까지 배달하세요.<br>배달할 때마다 시간이 추가됩니다. 차와 콘을 조심하세요!</div>
+  <div class="sub">Food Delivery Dash!<br>Pick up food at the restaurant and deliver it to the house with the yellow beacon.<br>Every delivery adds time. Watch out for traffic and cones!</div>
   <div class="keys">
-    <span><b>W</b>/<b>↑</b> 가속</span>
-    <span><b>S</b>/<b>↓</b> 후진</span>
-    <span><b>A</b><b>D</b>/<b>←</b><b>→</b> 조향</span>
-    <span><b>Space</b> 드리프트 브레이크</span>
+    <span><b>W</b>/<b>↑</b> Accelerate</span>
+    <span><b>S</b>/<b>↓</b> Reverse</span>
+    <span><b>A</b><b>D</b>/<b>←</b><b>→</b> Steer</span>
+    <span><b>Space</b> Handbrake</span>
   </div>
-  <div id="loading">에셋 로딩 중...</div>
-  <button id="start-btn" style="display:none">게임 시작</button>
+  <div id="loading">Loading assets...</div>
+  <button id="start-btn" style="display:none">START GAME</button>
 </div>
 
 <div class="overlay hidden" id="over-overlay">
-  <h1>배달 종료!</h1>
+  <h1>SHIFT OVER!</h1>
   <div class="sub" id="over-sub"></div>
   <div id="final-score">0</div>
-  <button id="retry-btn">다시 배달하기</button>
+  <button id="retry-btn">DELIVER AGAIN</button>
 </div>
 
 <script type="importmap">

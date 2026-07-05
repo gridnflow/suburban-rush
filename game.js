@@ -365,8 +365,8 @@ function updateHUD() {
 function updateMissionUI() {
   const d = Math.round(Math.hypot(player.pos.x - state.target.x, player.pos.z - state.target.z));
   $('mission').innerHTML = state.phase === 'pickup'
-    ? `🍔 식당에서 음식을 픽업하세요 <span class="dist">${d}m</span>`
-    : `🏠 노란 불빛의 집으로 배달하세요 <span class="dist">${d}m</span>`;
+    ? `🍔 Pick up food at the restaurant <span class="dist">${d}m</span>`
+    : `🏠 Deliver to the yellow-beacon house <span class="dist">${d}m</span>`;
 }
 let toastTimer = null;
 function toast(msg, ms = 1200) {
@@ -467,7 +467,7 @@ function updateTraffic(dt) {
     const d = Math.hypot(player.pos.x - x, player.pos.z - z);
     if (d < 2.6 && player.crashCooldown <= 0) {
       playSound('crash', 0.7);
-      toast('💥 쾅!', 900);
+      toast('💥 CRASH!', 900);
       player.crashCooldown = 1.0;
       state.combo = 0;
       state.timeLeft = Math.max(0, state.timeLeft - 3);
@@ -520,7 +520,7 @@ function updateGame(dt) {
       foodOnRoof = spawn(food, 1.5);
       foodOnRoof.position.y = 2.1;
       player.group.add(foodOnRoof);
-      toast('픽업 완료! 🛵', 1000);
+      toast('Picked up! 🛵', 1000);
       setDeliveryTarget();
     } else {
       playSound('deliver', 0.8);
@@ -529,7 +529,7 @@ function updateGame(dt) {
       const gain = 100 + (state.combo - 1) * 25;
       state.score += gain;
       state.timeLeft = Math.min(99, state.timeLeft + 13);
-      toast(`배달 완료! +${gain} ${state.combo > 1 ? `(콤보 x${state.combo})` : ''} ⏱+13초`, 1400);
+      toast(`Delivered! +${gain} ${state.combo > 1 ? `(Combo x${state.combo})` : ''} ⏱+13s`, 1400);
       if (foodOnRoof) { player.group.remove(foodOnRoof); foodOnRoof = null; }
       setPickupTarget();
     }
@@ -598,8 +598,8 @@ function endGame() {
   state.running = false;
   $('hud-top').style.display = 'none';
   $('mission').style.display = 'none';
-  $('over-sub').innerHTML = `총 <b>${state.delivered}건</b> 배달 완료!`;
-  $('final-score').textContent = state.score + '점';
+  $('over-sub').innerHTML = `You completed <b>${state.delivered}</b> deliveries!`;
+  $('final-score').textContent = state.score + ' pts';
   $('over-overlay').classList.remove('hidden');
   playSound('warn', 0.5);
 }
